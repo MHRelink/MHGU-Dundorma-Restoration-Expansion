@@ -82,3 +82,9 @@ python 00_PROJECT_CONTROL/build_and_validate_pcs.py --validate
 
 所有 Pull Request 会由 [`.github/workflows/validate-pcs.yml`](.github/workflows/validate-pcs.yml) 自动运行该 9 项一致性校验。
 详细流程请见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+---
+
+## 许可
+
+本仓库的项目管理文档、台账、验收标准、仪表盘与校验脚本以**木兰宽松许可证，第 2 版**发布（MulanPSL-2.0，全文见仓库根目录 [LICENSE](../LICENSE)）。
