@@ -6,6 +6,8 @@ Monster Hunter Generations Ultimate (Switch `v1.4.0` / `MHGUXX-Relink 0.30.0-pre
 > 本仓库仅同步**项目管理文档、任务/问题台账、验收标准、交互式仪表盘与 CI 校验脚本**。
 > 严禁提交任何受版权保护的游戏原始文件或编译二进制产物（`.arc`、`.cci`、`.dll`、`.so`、`.exe`、`.opus`、`.mca`、`.mod`、`.tex`、`.mrl`、`.lmt` 等，已通过 `.gitignore` 拦截）。
 
+[东多尔玛自定义村庄接入交接 / Custom town integration handoff](05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md) · [Relink PR #79](https://github.com/MHRelink/MHGUXX-Relink/pull/79) · 待原工程接入与实测 / Pending integration and in-game testing.
+
 ---
 
 ## 当前快照

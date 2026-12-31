@@ -94,23 +94,24 @@
   },
   {
     "id": "TASK-0005",
-    "title": "评估并规划脱离v01载体、激活GU遗留v05场景",
+    "title": "接入 Relink 自定义村庄，隔离东多尔玛与贝鲁纳村",
     "domain": "D01",
     "feature": "独立场景架构",
-    "description": "phase182证实GU romfs完整保留未激活的arc/village/v05/{v05.arc,a00.arc}与arc/npc/v05.arc。",
-    "current_issue": "缺少村庄/传送注册表代码入口（B1），npc_v05_fix槽位全FF（B2）。",
-    "proposed_solution": "先完成当前v01载体v9.x可用版；独立v05激活作为后续里程碑专项立项。",
+    "description": "MH4U 的 v05a00 是来源场景。GU 1.4.0 的地点 5 已由随从广场使用，不能分配给东多尔玛。",
+    "current_issue": "v9.4 文件拦截、NPC 表与地图入口仍待原工程迁移。Relink PR #79 的示例测试不计作东多尔玛验收。",
+    "proposed_solution": "按交接文档注册 dundorma-relink/dundorma，使用私有 ARC 和按完整键查询的逻辑槽。移除全局覆盖，保留原版 1 和 5。",
     "priority": "P2",
     "status": "DEFERRED",
     "dependencies": [],
     "affected_files": [
-      "phase182/PHASE182_FINAL_REPORT.md",
-      "phase182/DUNDORMA_DATABASE/DUNDORMA_GU_MAPPING.json"
+      "phase94/src/dundorma_relink.c",
+      "phase94/build_dundorma_v94_assets.py",
+      "phase94/build_v940_release.py"
     ],
     "owner": "Unassigned",
-    "acceptance_criteria": "独立场景身份不再覆盖贝鲁纳村v01且可在世界地图原版①行直接返回。",
+    "acceptance_criteria": "实测贝鲁纳村 ↔ 东多尔玛 ↔ 随从广场。原版①可直接返回，贝鲁纳资源、NPC、自宅与读档正常，缺包时无全局覆盖。",
     "verification_level": "L2",
-    "evidence": "phase182/PHASE182_FINAL_REPORT.md（41/41 PASS 静态解构）。",
+    "evidence": "phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。",
     "created_at": "2026-12-29",
     "updated_at": "2026-12-30"
   },
@@ -212,13 +213,11 @@
     "domain": "D02",
     "feature": "纹理转换工具链",
     "description": "GU v05a00场景图集58/59贴图已支持，仅1张0x20/BC7格式不被DE tex.py支持。",
-    "current_issue": "当前v01载体合并方案使用4U转换贴图不依赖该张BC7；仅独立v05激活时需要。",
-    "proposed_solution": "后续激活v05时补充BC7解码或替换。",
+    "current_issue": "现有场景使用 4U 转换贴图。GU v05 属于随从广场，该 BC7 贴图不构成东多尔玛接入前置条件。",
+    "proposed_solution": "后续有明确转换需求时单独补充 BC7 解码。",
     "priority": "P3",
     "status": "DEFERRED",
-    "dependencies": [
-      "TASK-0005"
-    ],
+    "dependencies": [],
     "affected_files": [
       "phase182/PHASE182_FINAL_REPORT.md"
     ],
@@ -712,7 +711,7 @@
     "feature": "世界地图直接入口",
     "description": "在uUIWorldMap开启时渲染可点击/触屏浮层卡片（外部→金色⑨东多尔玛，内部→绿色①返回贝鲁纳村），切场前调用VA_WMAP_CLOSE(0x0085F7A4)。",
     "current_issue": "已实现Windows鼠标/F9与Android触屏；原版第1行因v01载体机制在东多尔玛内仍置灰。",
-    "proposed_solution": "保持双向浮层卡片可用，待TASK-0005独立v05激活后才可移除载体置灰。",
+    "proposed_solution": "保留双向浮层操作。TASK-0005 接入后按完整键判断当前位置，切换交给宿主，回归原版①行的可选状态。",
     "priority": "P1",
     "status": "VERIFIED",
     "dependencies": [

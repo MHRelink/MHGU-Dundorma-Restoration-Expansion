@@ -9,7 +9,7 @@
 | 渲染稳定性 | 防消失/LOD | `TASK-0002` 修复近/远距视锥剔除与LOD消失 | 近远距均无建筑闪烁或消失 | `TASK-0001` | `VERIFIED` | `L6` |
 | 餐饮区场景 | 吃前餐桌状态 | `TASK-0003` 隐藏kitchen03 group 10静态食物 | 未吃饭前餐桌为空 | `TASK-0001` | `VERIFIED` | `L5` |
 | 西门交互设施 | 3D蓝箱外观 | `TASK-0004` 白名单恢复GU 3D蓝箱sub-MOD与SDL | 西门旁可见蓝色道具箱 | `TASK-0001`, `TASK-0006` | `BLOCKED` | `L2` |
-| 场景架构演进 | 独立v05激活 | `TASK-0005` 评估脱离v01载体激活GU遗留v05 | 独立场景身份不覆写v01 | 无 | `DEFERRED` | `L2` |
+| 场景架构演进 | 私有村庄资源 | [TASK-0005](../05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md) 接入 Relink 村庄接口 | 原版贝鲁纳、随从广场与东多尔玛双向可达 | 无 | `DEFERRED` | `L2` |
 | 西门交互设施 | 出发口/道具箱触发 | `TASK-0006` 校准ACN rec[3]出发口与rec[4]道具箱 | 接任务可出发、可开道具箱 | `TASK-0001` | `REVIEW` | `L3` |
 
 ## D02 资源解构与转换

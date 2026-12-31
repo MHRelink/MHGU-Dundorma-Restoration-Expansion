@@ -18,7 +18,7 @@
 | `BUG-0011` | `D06` | Confirmed Defect | `P0` | `PARTIAL` | `REOPENED` | `TASK-0026, TASK-0025` | 吃猫饭过场镜头仍会拉至地板下 |
 | `BUG-0012` | `D03` | Technical Blocker | `P1` | `UNKNOWN` | `BLOCKED` | `TASK-0018` | uNpc +0x104 = 180.002 语义与写点未知 |
 | `BUG-0013` | `D03` | Technical Blocker | `P2` | `CONFIRMED` | `BLOCKED` | `TASK-0019` | 4U 127名NPC静态世界坐标不存在且缺少角色名behavior DB |
-| `BUG-0014` | `D02` | Technical Blocker | `P2` | `CONFIRMED` | `DEFERRED` | `TASK-0005` | GU遗留v05场景未激活（缺地图注册入口与npc_v05_fix全FF） |
+| `BUG-0014` | `D02` | Technical Blocker | `P2` | `CONFIRMED` | `DEFERRED` | `TASK-0005` | GU 地点 5 已由随从广场使用，东多尔玛需要独立逻辑槽 |
 | `BUG-0015` | `D05` | Design Gap | `P1` | `CONFIRMED` | `BLOCKED` | `TASK-0009, TASK-0024` | 吃猫饭仍播放GU动作与GU菜品模型（非4U原版） |
 | `BUG-0016` | `D05` | Unverified Feature | `P1` | `UNKNOWN` | `READY` | `TASK-0023, TASK-0020` | 四大设施（道具屋/武具屋/加工屋/猫饭）及npc007菜单待v9.4端到端实机验证 |
 | `BUG-0017` | `D12` | Unverified Feature | `P1` | `UNKNOWN` | `READY` | `TASK-0037` | v9.4 Android真机加载与全流程未实机验证 |
@@ -202,17 +202,17 @@
 - **验证方式**：证据表审查。
 - **证据**：phase182/PHASE182_FINAL_REPORT.md 第1.3节。
 
-### `BUG-0014` — GU遗留v05场景未激活（缺地图注册入口与npc_v05_fix全FF）
+### `BUG-0014` — GU 地点 5 已由随从广场使用，东多尔玛需要独立逻辑槽
 - **领域 / 严重度 / 状态**：`D02` / `P2` / `DEFERRED` | **根因分析状态**：`CONFIRMED`
-- **关联任务**：`TASK-0005` | **相关代码/资源**：`phase182/PHASE182_FINAL_REPORT.md`
-- **问题表现**：无法直接进入GU原生romfs自带的v05东多尔玛资源。
-- **复现条件**：phase182扫描arc/village/v05与arc/npc/v05。
-- **预期表现**：原生独立村庄槽位v05可传送进入。
-- **实际表现**：无locate注册表且npc_v05_fix槽位全FF（B1/B2）。
-- **已知根因**：GU 1.4.0运行时移除了v05村庄激活逻辑。
-- **建议解决方案**：近期保持v01载体方案；后续按TASK-0005专项攻关独立场景注册。
-- **验证方式**：静态ROMFS/代码审查。
-- **证据**：phase182/PHASE182_FINAL_REPORT.md 第1.1-1.2节。
+- **关联任务**：`TASK-0005` | **相关代码/资源**：`phase182/PHASE182_FINAL_REPORT.md, 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md`
+- **问题表现**：将 MH4U 的 v05 映射到 GU 同号地点会与随从广场冲突。
+- **复现条件**：GU 1.4.0 从贝鲁纳村前往随从广场，观察原版地点、子区域与当前场景。
+- **预期表现**：保留原版贝鲁纳村和随从广场，东多尔玛另行注册。
+- **实际表现**：随从广场使用 5/0 和 aVillage05。单张 npc_v05_fix 表的填充值不能证明编号空闲。
+- **已知根因**：不同游戏的场景编号含义不同。原有静态资源扫描未验证 GU 活动场景。
+- **建议解决方案**：用 Relink PR #79 的独立键和私有资源目录，保留 GU 地点 5。原工程接入前保持未解决。
+- **验证方式**：以真实东多尔玛包执行双向切换和返回后资源检查。
+- **证据**：https://github.com/MHRelink/MHGUXX-Relink/pull/79 （宿主验证与原版地点，非东多尔玛实测）。
 
 
 ## 4. 未验证功能（Unverified Feature）（2 项）
@@ -267,7 +267,7 @@
 - **预期表现**：原生独立①贝鲁纳村与⑨东多尔玛并列可选。
 - **实际表现**：已由双向浮层卡片（绿色①返回原版贝鲁纳村）规避。
 - **已知根因**：Relink 0.30.0-preview尚无现成新建独立村落槽位(aVillage08)与存档隔离API。
-- **建议解决方案**：当前保持双向HUD卡片；长期随TASK-0005推进。
+- **建议解决方案**：旧版保留双向 HUD 卡片。接入后用宿主返回原版①，仅在真实贝鲁纳村置灰，按 TASK-0005 验证。
 - **验证方式**：世界地图双向往返测试。
 - **证据**：README_v9.0.0.txt & phase94/src/dundorma_relink.c。
 

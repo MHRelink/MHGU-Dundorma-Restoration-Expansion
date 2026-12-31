@@ -307,24 +307,25 @@
     "id": "BUG-0014",
     "domain": "D02",
     "category": "Technical Blocker",
-    "title": "GU遗留v05场景未激活（缺地图注册入口与npc_v05_fix全FF）",
-    "symptom": "无法直接进入GU原生romfs自带的v05东多尔玛资源。",
-    "repro": "phase182扫描arc/village/v05与arc/npc/v05。",
-    "expected": "原生独立村庄槽位v05可传送进入。",
-    "actual": "无locate注册表且npc_v05_fix槽位全FF（B1/B2）。",
+    "title": "GU 地点 5 已由随从广场使用，东多尔玛需要独立逻辑槽",
+    "symptom": "将 MH4U 的 v05 映射到 GU 同号地点会与随从广场冲突。",
+    "repro": "GU 1.4.0 从贝鲁纳村前往随从广场，观察原版地点、子区域与当前场景。",
+    "expected": "保留原版贝鲁纳村和随从广场，东多尔玛另行注册。",
+    "actual": "随从广场使用 5/0 和 aVillage05。单张 npc_v05_fix 表的填充值不能证明编号空闲。",
     "severity": "P2",
     "root_cause_status": "CONFIRMED",
-    "root_cause": "GU 1.4.0运行时移除了v05村庄激活逻辑。",
-    "solution": "近期保持v01载体方案；后续按TASK-0005专项攻关独立场景注册。",
+    "root_cause": "不同游戏的场景编号含义不同。原有静态资源扫描未验证 GU 活动场景。",
+    "solution": "用 Relink PR #79 的独立键和私有资源目录，保留 GU 地点 5。原工程接入前保持未解决。",
     "related_files": [
-      "phase182/PHASE182_FINAL_REPORT.md"
+      "phase182/PHASE182_FINAL_REPORT.md",
+      "05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md"
     ],
     "linked_tasks": [
       "TASK-0005"
     ],
-    "verification_method": "静态ROMFS/代码审查。",
+    "verification_method": "以真实东多尔玛包执行双向切换和返回后资源检查。",
     "status": "DEFERRED",
-    "evidence": "phase182/PHASE182_FINAL_REPORT.md 第1.1-1.2节。"
+    "evidence": "https://github.com/MHRelink/MHGUXX-Relink/pull/79 （宿主验证与原版地点，非东多尔玛实测）。"
   },
   {
     "id": "BUG-0015",
@@ -434,7 +435,7 @@
     "severity": "P2",
     "root_cause_status": "CONFIRMED",
     "root_cause": "Relink 0.30.0-preview尚无现成新建独立村落槽位(aVillage08)与存档隔离API。",
-    "solution": "当前保持双向HUD卡片；长期随TASK-0005推进。",
+    "solution": "旧版保留双向 HUD 卡片。接入后用宿主返回原版①，仅在真实贝鲁纳村置灰，按 TASK-0005 验证。",
     "related_files": [
       "phase94/src/dundorma_relink.c"
     ],

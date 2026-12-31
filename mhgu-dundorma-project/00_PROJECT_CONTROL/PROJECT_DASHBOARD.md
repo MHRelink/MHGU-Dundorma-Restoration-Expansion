@@ -14,7 +14,7 @@
 | 待办（`READY` + `BACKLOG`） | **6** | `READY`=3，`BACKLOG`=3 |
 | 阻塞（`BLOCKED`） | **6** | 均有明确解除条件 |
 | 重新打开（`REOPENED`） | **1** | 实机复现仍未彻底解决 |
-| 已延期（`DEFERRED`） | **6** | 独立v05、LMD、BC7、怪物扩容、多人联机 |
+| 已延期（`DEFERRED`） | **6** | 东多尔玛独立逻辑槽、LMD、BC7、怪物扩容、多人联机 |
 | 已取消（`CANCELLED`） | **0** | — |
 
 ## 2. 问题情况（来自 BUG_REGISTER）

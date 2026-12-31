@@ -10,12 +10,12 @@
 | `TASK-0002` | `D01` | `P0` | `VERIFIED` | `L6` | 修复建筑与NPC近/远距视锥剔除与LOD消失 | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0003` | `D01` | `P1` | `VERIFIED` | `L5` | 隐藏餐桌吃前静态食物网格（kitchen03 group 10） | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0004` | `D01` | `P1` | `BLOCKED` | `L2` | 西侧城门旁边放入GU可见3D蓝色猎人道具准备箱 | TASK-0001, TASK-0006 | Unassigned | 2026-12-30 |
-| `TASK-0005` | `D01` | `P2` | `DEFERRED` | `L2` | 评估并规划脱离v01载体、激活GU遗留v05场景 | - | Unassigned | 2026-12-30 |
+| `TASK-0005` | `D01` | `P2` | `DEFERRED` | `L2` | 接入 Relink 自定义村庄，隔离东多尔玛与贝鲁纳村 | - | Unassigned | 2026-12-30 |
 | `TASK-0006` | `D01` | `P0` | `REVIEW` | `L3` | 校准西侧城门任务出发口(ACN rec[3])与道具箱(rec[4])交互触发 | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0007` | `D02` | `P1` | `CLOSED` | `L2` | MH4U欧版(BFGE)资源全解构与41/41回归验证 | - | RE-Agent | 2026-12-30 |
 | `TASK-0008` | `D02` | `P2` | `VERIFIED` | `L2` | 建立SCD v0x13 → GU XFS v0x10原生无私有尾部摄像机转换器 | - | RE-Agent | 2026-12-30 |
 | `TASK-0009` | `D02` | `P1` | `READY` | `L2` | 从MH4U.cci提取东多尔玛吃饭过场ARC内置LMT与事件脚本 | TASK-0007 | Unassigned | 2026-12-30 |
-| `TASK-0010` | `D02` | `P3` | `DEFERRED` | `L2` | 支持GU BC7(0x20)贴图格式转换（v05遗留贴图缺口） | TASK-0005 | Unassigned | 2026-12-30 |
+| `TASK-0010` | `D02` | `P3` | `DEFERRED` | `L2` | 支持GU BC7(0x20)贴图格式转换（v05遗留贴图缺口） | - | Unassigned | 2026-12-30 |
 | `TASK-0011` | `D03` | `P0` | `REVIEW` | `L3` | 修复看板娘(npc002)双手缺失、多余书本与背身朝向 | TASK-0017 | NPC-Agent | 2026-12-30 |
 | `TASK-0012` | `D03` | `P0` | `REVIEW` | `L3` | 修复冬德鲁玛道具商(npc003)去苹果、坐姿与绿框椅子站位 | TASK-0001 | NPC-Agent | 2026-12-30 |
 | `TASK-0013` | `D03` | `P0` | `REVIEW` | `L3` | 微调龙人商人(npc004)紫垫居中与恢复语音 | TASK-0001 | NPC-Agent | 2026-12-30 |
@@ -95,16 +95,16 @@
 - **证据位置**：phase94/cutscene_bluebox_handoff.md（BLOCKED：未最终钉死候选sub-MOD）。
 - **创建时间 / 最近更新**：2026-12-29 / 2026-12-30
 
-### `TASK-0005` — 评估并规划脱离v01载体、激活GU遗留v05场景
+### `TASK-0005` — 接入 Relink 自定义村庄，隔离东多尔玛与贝鲁纳村
 - **所属领域**：`D01`（场景与地图） | **关联功能**：独立场景架构
 - **优先级 / 状态 / 验证等级**：`P2` / `DEFERRED` / `L2`
 - **负责人/Agent**：Unassigned | **前置任务**：`无`
-- **任务描述**：phase182证实GU romfs完整保留未激活的arc/village/v05/{v05.arc,a00.arc}与arc/npc/v05.arc。
-- **当前问题**：缺少村庄/传送注册表代码入口（B1），npc_v05_fix槽位全FF（B2）。
-- **预期解决方案**：先完成当前v01载体v9.x可用版；独立v05激活作为后续里程碑专项立项。
-- **影响文件**：`phase182/PHASE182_FINAL_REPORT.md, phase182/DUNDORMA_DATABASE/DUNDORMA_GU_MAPPING.json`
-- **验收标准**：独立场景身份不再覆盖贝鲁纳村v01且可在世界地图原版①行直接返回。
-- **证据位置**：phase182/PHASE182_FINAL_REPORT.md（41/41 PASS 静态解构）。
+- **任务描述**：MH4U 的 v05a00 是来源场景。GU 1.4.0 的地点 5 已由随从广场使用，不能分配给东多尔玛。
+- **当前问题**：v9.4 文件拦截、NPC 表与地图入口仍待原工程迁移。Relink PR #79 的示例测试不计作东多尔玛验收。
+- **预期解决方案**：按交接文档注册 dundorma-relink/dundorma，使用私有 ARC 和按完整键查询的逻辑槽。移除全局覆盖，保留原版 1 和 5。
+- **影响文件**：`phase94/src/dundorma_relink.c, phase94/build_dundorma_v94_assets.py, phase94/build_v940_release.py`
+- **验收标准**：实测贝鲁纳村 ↔ 东多尔玛 ↔ 随从广场。原版①可直接返回，贝鲁纳资源、NPC、自宅与读档正常，缺包时无全局覆盖。
+- **证据位置**：phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。
 - **创建时间 / 最近更新**：2026-12-29 / 2026-12-30
 
 ### `TASK-0006` — 校准西侧城门任务出发口(ACN rec[3])与道具箱(rec[4])交互触发
@@ -158,10 +158,10 @@
 ### `TASK-0010` — 支持GU BC7(0x20)贴图格式转换（v05遗留贴图缺口）
 - **所属领域**：`D02`（资源解构与转换） | **关联功能**：纹理转换工具链
 - **优先级 / 状态 / 验证等级**：`P3` / `DEFERRED` / `L2`
-- **负责人/Agent**：Unassigned | **前置任务**：`TASK-0005`
+- **负责人/Agent**：Unassigned | **前置任务**：`无`
 - **任务描述**：GU v05a00场景图集58/59贴图已支持，仅1张0x20/BC7格式不被DE tex.py支持。
-- **当前问题**：当前v01载体合并方案使用4U转换贴图不依赖该张BC7；仅独立v05激活时需要。
-- **预期解决方案**：后续激活v05时补充BC7解码或替换。
+- **当前问题**：现有场景使用 4U 转换贴图。GU v05 属于随从广场，该 BC7 贴图不构成东多尔玛接入前置条件。
+- **预期解决方案**：后续有明确转换需求时单独补充 BC7 解码。
 - **影响文件**：`phase182/PHASE182_FINAL_REPORT.md`
 - **验收标准**：GU v05a00全部59/59贴图可解析转换。
 - **证据位置**：phase182/PHASE182_FINAL_REPORT.md s10。
@@ -413,7 +413,7 @@
 - **负责人/Agent**：UI-Agent | **前置任务**：`TASK-0001`
 - **任务描述**：在uUIWorldMap开启时渲染可点击/触屏浮层卡片（外部→金色⑨东多尔玛，内部→绿色①返回贝鲁纳村），切场前调用VA_WMAP_CLOSE(0x0085F7A4)。
 - **当前问题**：已实现Windows鼠标/F9与Android触屏；原版第1行因v01载体机制在东多尔玛内仍置灰。
-- **预期解决方案**：保持双向浮层卡片可用，待TASK-0005独立v05激活后才可移除载体置灰。
+- **预期解决方案**：保留双向浮层操作。TASK-0005 接入后按完整键判断当前位置，切换交给宿主，回归原版①行的可选状态。
 - **影响文件**：`phase94/src/dundorma_relink.c`
 - **验收标准**：Windows鼠标/F9与Android触屏均可双向往返东多尔玛与贝鲁纳村。
 - **证据位置**：v6-v9.3 实机均已通过世界地图进入东多尔玛；v9.4返回分支待再回归一次。
