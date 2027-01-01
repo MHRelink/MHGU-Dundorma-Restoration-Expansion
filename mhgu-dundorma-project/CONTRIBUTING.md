@@ -27,7 +27,7 @@
    ```bash
    python 00_PROJECT_CONTROL/build_and_validate_pcs.py --validate
    ```
-3. 确认输出包含 `ALL 9/9 CONSISTENCY CHECKS PASSED (0 errors)!`，且 `00_PROJECT_CONTROL/PROJECT_DASHBOARD.html` 与 `docs/index.html` 已同步刷新。
+3. 确认输出包含 `ALL 9/9 CONSISTENCY CHECKS PASSED (0 errors)!`，且 `00_PROJECT_CONTROL/PROJECT_DASHBOARD.html` 与 `../docs/index.html` 已同步刷新。
 4. 提交 Pull Request；GitHub Actions 会自动复跑该校验。
 
 ## 3. 严禁提交的文件

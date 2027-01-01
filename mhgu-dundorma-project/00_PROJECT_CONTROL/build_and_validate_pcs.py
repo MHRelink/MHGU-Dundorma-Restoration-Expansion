@@ -1478,7 +1478,7 @@ renderBugs();
 
     out_path = ROOT / '00_PROJECT_CONTROL' / 'PROJECT_DASHBOARD.html'
     out_path.write_text(html, encoding='utf-8')
-    docs_dir = ROOT / 'docs'
+    docs_dir = ROOT.parent / 'docs'
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / 'index.html').write_text(html, encoding='utf-8')
 
