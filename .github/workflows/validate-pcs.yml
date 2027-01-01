@@ -1,0 +1,20 @@
+name: Validate PCS
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate records and check published dashboard
+        run: |
+          git ls-files --error-unmatch docs/index.html docs/.nojekyll
+          python3 mhgu-dundorma-project/00_PROJECT_CONTROL/build_and_validate_pcs.py --validate
+          cmp docs/index.html mhgu-dundorma-project/00_PROJECT_CONTROL/PROJECT_DASHBOARD.html
+          git diff --exit-code --ignore-cr-at-eol

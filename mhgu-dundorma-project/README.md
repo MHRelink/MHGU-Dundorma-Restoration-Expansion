@@ -51,7 +51,7 @@ Monster Hunter Generations Ultimate (Switch `v1.4.0` / `MHGUXX-Relink 0.30.0-pre
 | [`00_PROJECT_CONTROL/WBS_WORK_BREAKDOWN.md`](00_PROJECT_CONTROL/WBS_WORK_BREAKDOWN.md) | 12 个工作领域（`D01`–`D12`）的工作分解结构 |
 | [`00_PROJECT_CONTROL/DEPENDENCY_MAP.md`](00_PROJECT_CONTROL/DEPENDENCY_MAP.md) | 领域与任务依赖关系图 |
 | [`00_PROJECT_CONTROL/PROJECT_DASHBOARD.md`](00_PROJECT_CONTROL/PROJECT_DASHBOARD.md) | Markdown 版项目状态仪表盘 |
-| [`docs/index.html`](docs/index.html) / [`00_PROJECT_CONTROL/PROJECT_DASHBOARD.html`](00_PROJECT_CONTROL/PROJECT_DASHBOARD.html) | 零依赖交互式 HTML 仪表盘（可启用 GitHub Pages 直接预览） |
+| [`docs/index.html`](../docs/index.html) / [`00_PROJECT_CONTROL/PROJECT_DASHBOARD.html`](00_PROJECT_CONTROL/PROJECT_DASHBOARD.html) | 零依赖交互式 HTML 仪表盘（可启用 GitHub Pages 直接预览） |
 | [`00_PROJECT_CONTROL/CHANGELOG.md`](00_PROJECT_CONTROL/CHANGELOG.md) | 总控系统变更记录 |
 | [`00_PROJECT_CONTROL/build_and_validate_pcs.py`](00_PROJECT_CONTROL/build_and_validate_pcs.py) | 单源生成器与 9 项一致性校验脚本（跨平台路径） |
 | [`02_TASK_TRACKER/TASK_REGISTER.json`](02_TASK_TRACKER/TASK_REGISTER.json) / [`.md`](02_TASK_TRACKER/TASK_REGISTER.md) | 统一任务台账（`TASK-0001`–`TASK-0038`） |
@@ -76,11 +76,13 @@ Monster Hunter Generations Ultimate (Switch `v1.4.0` / `MHGUXX-Relink 0.30.0-pre
 
 ## 贡献与校验快速开始
 
+在仓库的 `mhgu-dundorma-project/` 目录执行以下命令。
+
 ```bash
 python 00_PROJECT_CONTROL/build_and_validate_pcs.py --validate
 ```
 
-所有 Pull Request 会由 [`.github/workflows/validate-pcs.yml`](.github/workflows/validate-pcs.yml) 自动运行该 9 项一致性校验。
+所有 Pull Request 会由 [`.github/workflows/validate-pcs.yml`](../.github/workflows/validate-pcs.yml) 自动运行该 9 项一致性校验。
 详细流程请见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ---
