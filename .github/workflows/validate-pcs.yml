@@ -9,9 +9,13 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      # This repository uses 64-digit SHA-256 object IDs.
+      - name: Check out the event commit
+        run: |
+          git init --object-format=sha256
+          git fetch --depth=1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
       - name: Validate records and check published dashboard
         run: |
           git ls-files --error-unmatch docs/index.html docs/.nojekyll
