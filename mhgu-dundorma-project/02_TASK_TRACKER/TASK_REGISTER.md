@@ -1,6 +1,6 @@
 # 东多尔玛企划统一任务总表（TASK_REGISTER）
 
-> 数据源：`02_TASK_TRACKER/TASK_REGISTER.json`（自动生成于 2026-12-30，共 **38** 项任务）  
+> 数据源：`02_TASK_TRACKER/TASK_REGISTER.json`（自动生成于 2027-01-02，共 **38** 项任务）
 > 状态枚举：`BACKLOG` | `READY` | `IN_PROGRESS` | `BLOCKED` | `REVIEW` | `VERIFIED` | `CLOSED` | `REOPENED` | `DEFERRED` | `CANCELLED`  
 > 验证等级：`L0`仅规划 / `L1`源码 / `L2`静态解析 / `L3`构建 / `L4`Mock离线 / `L5`游戏运行 / `L6`完整实机验收回归
 
@@ -10,7 +10,7 @@
 | `TASK-0002` | `D01` | `P0` | `VERIFIED` | `L6` | 修复建筑与NPC近/远距视锥剔除与LOD消失 | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0003` | `D01` | `P1` | `VERIFIED` | `L5` | 隐藏餐桌吃前静态食物网格（kitchen03 group 10） | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0004` | `D01` | `P1` | `BLOCKED` | `L2` | 西侧城门旁边放入GU可见3D蓝色猎人道具准备箱 | TASK-0001, TASK-0006 | Unassigned | 2026-12-30 |
-| `TASK-0005` | `D01` | `P2` | `DEFERRED` | `L2` | 接入 Relink 自定义村庄，隔离东多尔玛与贝鲁纳村 | - | Unassigned | 2026-12-30 |
+| `TASK-0005` | `D01` | `P2` | `DEFERRED` | `L2` | 接入 Relink 自定义村庄，隔离东多尔玛与贝鲁纳村 | - | Unassigned | 2027-01-02 |
 | `TASK-0006` | `D01` | `P0` | `REVIEW` | `L3` | 校准西侧城门任务出发口(ACN rec[3])与道具箱(rec[4])交互触发 | TASK-0001 | Scene-Agent | 2026-12-30 |
 | `TASK-0007` | `D02` | `P1` | `CLOSED` | `L2` | MH4U欧版(BFGE)资源全解构与41/41回归验证 | - | RE-Agent | 2026-12-30 |
 | `TASK-0008` | `D02` | `P2` | `VERIFIED` | `L2` | 建立SCD v0x13 → GU XFS v0x10原生无私有尾部摄像机转换器 | - | RE-Agent | 2026-12-30 |
@@ -104,8 +104,8 @@
 - **预期解决方案**：按交接文档注册 dundorma-relink/dundorma，使用私有 ARC 和按完整键查询的逻辑槽。移除全局覆盖，保留原版 1 和 5。
 - **影响文件**：`phase94/src/dundorma_relink.c, phase94/build_dundorma_v94_assets.py, phase94/build_v940_release.py`
 - **验收标准**：实测贝鲁纳村 ↔ 东多尔玛 ↔ 随从广场。原版①可直接返回，贝鲁纳资源、NPC、自宅与读档正常，缺包时无全局覆盖。
-- **证据位置**：phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。
-- **创建时间 / 最近更新**：2026-12-29 / 2026-12-30
+- **证据位置**：phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。另见 05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md（#4 附件 V2，非 v9.4 验收）。
+- **创建时间 / 最近更新**：2026-12-29 / 2027-01-02
 
 ### `TASK-0006` — 校准西侧城门任务出发口(ACN rec[3])与道具箱(rec[4])交互触发
 - **所属领域**：`D01`（场景与地图） | **关联功能**：西侧城门与道具箱交互

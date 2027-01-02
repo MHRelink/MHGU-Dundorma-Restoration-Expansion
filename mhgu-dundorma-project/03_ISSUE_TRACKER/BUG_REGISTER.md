@@ -1,6 +1,6 @@
 # 东多尔玛企划统一问题总表（BUG_REGISTER）
 
-> 数据源：`03_ISSUE_TRACKER/BUG_REGISTER.json`（自动生成于 2026-12-30，共 **20** 项记录）  
+> 数据源：`03_ISSUE_TRACKER/BUG_REGISTER.json`（自动生成于 2027-01-02，共 **21** 项记录）
 > 严格区分 6 类问题：不把未验证项当缺陷，不把已知缺陷隐藏在普通待办中。
 
 | BUG ID | 领域 | 类别 | 严重度 | 根因状态 | 状态 | 关联任务 | 标题 |
@@ -25,8 +25,9 @@
 | `BUG-0018` | `D04` | Suspected Defect | `P2` | `UNKNOWN` | `READY` | `TASK-0020, TASK-0023` | npc007(纳古力村少女)对话后可能误弹出原随从武具商菜单 |
 | `BUG-0019` | `D08` | Current Limitation | `P2` | `CONFIRMED` | `DEFERRED` | `TASK-0031, TASK-0005` | 因使用v01载体，东多尔玛内原版世界地图①贝鲁纳村置灰 |
 | `BUG-0020` | `D10` | Current Limitation | `P2` | `CONFIRMED` | `DEFERRED` | `TASK-0034` | 原版137个怪物槽位(0..136)全部已占用，不可直接覆写 |
+| `BUG-0021` | `D01` | Confirmed Defect | `P1` | `PARTIAL` | `REVIEW` | `TASK-0005` | V2 进城计时误把帧步长当秒，跨村加载分段不可靠 |
 
-## 1. 已确认缺陷（Confirmed Defect）（11 项）
+## 1. 已确认缺陷（Confirmed Defect）（12 项）
 
 ### `BUG-0001` — v9.3看板娘(npc002)背身站立且双手缺失
 - **领域 / 严重度 / 状态**：`D03` / `P0` / `REVIEW` | **根因分析状态**：`CONFIRMED`
@@ -159,6 +160,18 @@
 - **建议解决方案**：实机抓取过场阶段相机对象与偏移，扩展锚重定向或跳过过场。
 - **验证方式**：实机点餐至结算全程录屏/截图。
 - **证据**：v9.2用户截图2（media_1798557650876）。
+
+### `BUG-0021` — V2 进城计时误把帧步长当秒，跨村加载分段不可靠
+- **领域 / 严重度 / 状态**：`D01` / `P1` / `REVIEW` | **根因分析状态**：`PARTIAL`
+- **关联任务**：`TASK-0005` | **相关代码/资源**：`05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md`
+- **问题表现**：Android 反馈进城约 39 秒、离开 1–2 秒；已确认计时错误，真机延迟原因待查。
+- **复现条件**：用 #4 附件 V2 模拟世界地图传送，39 个 host.frame 步长均为 1，实际时钟推进 650 ms。
+- **预期表现**：以单调时钟测量请求到抵达；未观察到卸载时不推断分段。
+- **实际表现**：原版显示 load=39000 ms。DD4-R1 模拟得到 req=650 ms；模拟实际等待 39 秒时仍记录 39000 ms。
+- **已知根因**：dt 是引擎步长。跨村出生点条件又使卸载计时失效。尚无证据把真机耗时归因于资源或音频。
+- **建议解决方案**：DD4-R1 交接补丁使用单调时钟，独立观察玩家切换，同帧复用地点查询。未改原版资源路由。
+- **验证方式**：同机同 APK 以秒表对比两村首次、再次加载及返村，核对 timing、prof 与 progress。
+- **证据**：https://github.com/MHRelink/MHGU-Dundorma-Restoration-Expansion/issues/4 ；Android ARM64 构建 L3，Linux 模拟 94/94 L4，真机待测。
 
 
 ## 2. 疑似缺陷（Suspected Defect）（1 项）

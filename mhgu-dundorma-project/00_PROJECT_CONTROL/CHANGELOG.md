@@ -2,6 +2,7 @@
 
 | 日期 | 版本 | 主要变更 | 对应产物 / 证据 |
 |---|---|---|---|
+| 2027-01-02 | DD4-R1 | 记录 #4 附件 V2 的计时和跨村分段问题，提供可应用的修正及回归测试。Android 构建 L3，模拟测试 L4，进城黑屏待真机复测。 | [BUG-0021](../05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md) |
 | 2026-12-30 | 接入交接 | 更正 GU 地点 5 的归属，补充 Relink PR #79 注册示例、私有资源迁移和往返用例。未变更 v9.4 运行包。 | [TASK-0005](../05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md) |
 | 2026-12-30 | `PCS v1.0` | 建立东多尔玛企划总控系统（`00_PROJECT_CONTROL`–`06_ARCHIVE`），完成 38 项任务、20 项问题与历史报告映射，9/9 一致性校验通过；未修改游戏代码与资源。 | `PROJECT_CONTROL_SYSTEM_INITIALIZATION_REPORT.md` |
 | 2026-12-30 | `v9.4.0` | 看板娘恢复双手(`grp=4`)并转正面(`345°`)；修复 `npc050`/`npc049` ARC 贴图顺序解决白模；加工担当改 `cct_1[51]` 坐姿移至绿框；道具商移至绿框；纳古力少女移至炉火旁；西门出发口/道具箱 ACN 微调；恢复无条件 `VA_VILLAGE_RESET` 修复 `FS:1/1/0` BGM 静音。 | `dist/MHGU_Relink_Dundorma_v9.4.0.zip` (`47,527,095 B`, SHA256 `6354c7cf...188bd`) |
