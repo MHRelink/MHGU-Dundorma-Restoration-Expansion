@@ -470,5 +470,28 @@
     "verification_method": "静态交叉引用审计。",
     "status": "DEFERRED",
     "evidence": "phase12/PHASE12_FINAL_REPORT.md。"
+  },
+  {
+    "id": "BUG-0021",
+    "domain": "D01",
+    "category": "Confirmed Defect",
+    "title": "V2 进城计时误把帧步长当秒，跨村加载分段不可靠",
+    "symptom": "Android 反馈进城约 39 秒、离开 1–2 秒；已确认计时错误，真机延迟原因待查。",
+    "repro": "用 #4 附件 V2 模拟世界地图传送，39 个 host.frame 步长均为 1，实际时钟推进 650 ms。",
+    "expected": "以单调时钟测量请求到抵达；未观察到卸载时不推断分段。",
+    "actual": "原版显示 load=39000 ms。DD4-R1 模拟得到 req=650 ms；模拟实际等待 39 秒时仍记录 39000 ms。",
+    "severity": "P1",
+    "root_cause_status": "PARTIAL",
+    "root_cause": "dt 是引擎步长。跨村出生点条件又使卸载计时失效。尚无证据把真机耗时归因于资源或音频。",
+    "solution": "DD4-R1 交接补丁使用单调时钟，独立观察玩家切换，同帧复用地点查询。未改原版资源路由。",
+    "related_files": [
+      "05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md"
+    ],
+    "linked_tasks": [
+      "TASK-0005"
+    ],
+    "verification_method": "同机同 APK 以秒表对比两村首次、再次加载及返村，核对 timing、prof 与 progress。",
+    "status": "REVIEW",
+    "evidence": "https://github.com/MHRelink/MHGU-Dundorma-Restoration-Expansion/issues/4 ；Android ARM64 构建 L3，Linux 模拟 94/94 L4，真机待测。"
   }
 ]

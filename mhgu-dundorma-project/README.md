@@ -10,6 +10,8 @@ Monster Hunter Generations Ultimate (Switch `v1.4.0` / `MHGUXX-Relink 0.30.0-pre
 
 ---
 
+[Android 进城计时修正与复测（#4，DD4-R1）](05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md) · 适用于 Issue 附件 V2，未验证真机提速。
+
 ## 当前快照
 
 | 指标 | 当前值 |
@@ -18,8 +20,8 @@ Monster Hunter Generations Ultimate (Switch `v1.4.0` / `MHGUXX-Relink 0.30.0-pre
 | 目标游戏 | MHGU Switch `v1.4.0`（Build ID `FB08F1D20FD1204FE7070672777F869B`） |
 | 声明基线 / 实际工作区最新包 | `v9.0.0`（基线） / **`v9.4.0`**（最新已构建） |
 | 任务总数 | **38**（`BACKLOG`: **3** | `BLOCKED`: **6** | `CLOSED`: **1** | `DEFERRED`: **6** | `READY`: **3** | `REOPENED`: **1** | `REVIEW`: **9** | `VERIFIED`: **9**） |
-| 问题总数 | **20**（`P0`: **9** | `P1`: **6** | `P2`: **5**） |
-| 问题分类 | Confirmed Defect: **11** | Current Limitation: **2** | Design Gap: **1** | Suspected Defect: **1** | Technical Blocker: **3** | Unverified Feature: **2** |
+| 问题总数 | **21**（`P0`: **9** | `P1`: **7** | `P2`: **5**） |
+| 问题分类 | Confirmed Defect: **12** | Current Limitation: **2** | Design Gap: **1** | Suspected Defect: **1** | Technical Blocker: **3** | Unverified Feature: **2** |
 | 一致性校验 | `python 00_PROJECT_CONTROL/build_and_validate_pcs.py --validate` → **9/9 PASS** |
 
 ---

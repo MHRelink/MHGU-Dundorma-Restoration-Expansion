@@ -111,9 +111,9 @@
     "owner": "Unassigned",
     "acceptance_criteria": "实测贝鲁纳村 ↔ 东多尔玛 ↔ 随从广场。原版①可直接返回，贝鲁纳资源、NPC、自宅与读档正常，缺包时无全局覆盖。",
     "verification_level": "L2",
-    "evidence": "phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。",
+    "evidence": "phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。另见 05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md（#4 附件 V2，非 v9.4 验收）。",
     "created_at": "2026-12-29",
-    "updated_at": "2026-12-30"
+    "updated_at": "2027-01-02"
   },
   {
     "id": "TASK-0006",

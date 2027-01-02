@@ -4,7 +4,8 @@ for the MHGU Dundorma Master Project Control System (portable repository root).
 import collections, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NOW = '2026-12-30'
+NOW = '2026-12-30'  # Historical baseline for unchanged task records.
+REPORT_DATE = '2027-01-02'
 
 VALID_STATUS = {
     'BACKLOG', 'READY', 'IN_PROGRESS', 'BLOCKED', 'REVIEW',
@@ -89,8 +90,8 @@ TASKS = [
         'priority': 'P2', 'status': 'DEFERRED', 'dependencies': [],
         'affected_files': ['phase94/src/dundorma_relink.c', 'phase94/build_dundorma_v94_assets.py', 'phase94/build_v940_release.py'],
         'owner': 'Unassigned', 'acceptance_criteria': '实测贝鲁纳村 ↔ 东多尔玛 ↔ 随从广场。原版①可直接返回，贝鲁纳资源、NPC、自宅与读档正常，缺包时无全局覆盖。',
-        'verification_level': 'L2', 'evidence': 'phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。',
-        'created_at': '2026-12-29', 'updated_at': NOW,
+        'verification_level': 'L2', 'evidence': 'phase182/PHASE182_FINAL_REPORT.md（L2 仅指资源解构）。接入参考见 05_AGENT_HANDOFF/TASK-0005_RELINK_TOWNS.md，东多尔玛实机待测。另见 05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md（#4 附件 V2，非 v9.4 验收）。',
+        'created_at': '2026-12-29', 'updated_at': '2027-01-02',
     },
     {
         'id': 'TASK-0006', 'title': '校准西侧城门任务出发口(ACN rec[3])与道具箱(rec[4])交互触发', 'domain': 'D01',
@@ -513,7 +514,7 @@ TASKS = [
 ]
 
 # ---------------------------------------------------------------------------
-# 2. Unified Issue / Bug Register (20 grounded issues across 6 categories)
+# 2. Unified Issue / Bug Register (6 categories)
 # ---------------------------------------------------------------------------
 BUGS = [
     {
@@ -796,6 +797,21 @@ BUGS = [
         'verification_method': '静态交叉引用审计。', 'status': 'DEFERRED',
         'evidence': 'phase12/PHASE12_FINAL_REPORT.md。',
     },
+    {
+        'id': 'BUG-0021', 'domain': 'D01', 'category': 'Confirmed Defect',
+        'title': 'V2 进城计时误把帧步长当秒，跨村加载分段不可靠',
+        'symptom': 'Android 反馈进城约 39 秒、离开 1–2 秒；已确认计时错误，真机延迟原因待查。',
+        'repro': '用 #4 附件 V2 模拟世界地图传送，39 个 host.frame 步长均为 1，实际时钟推进 650 ms。',
+        'expected': '以单调时钟测量请求到抵达；未观察到卸载时不推断分段。',
+        'actual': '原版显示 load=39000 ms。DD4-R1 模拟得到 req=650 ms；模拟实际等待 39 秒时仍记录 39000 ms。',
+        'severity': 'P1', 'root_cause_status': 'PARTIAL',
+        'root_cause': 'dt 是引擎步长。跨村出生点条件又使卸载计时失效。尚无证据把真机耗时归因于资源或音频。',
+        'solution': 'DD4-R1 交接补丁使用单调时钟，独立观察玩家切换，同帧复用地点查询。未改原版资源路由。',
+        'related_files': ['05_AGENT_HANDOFF/BUG-0021_ANDROID_TIMING.md'], 'linked_tasks': ['TASK-0005'],
+        'verification_method': '同机同 APK 以秒表对比两村首次、再次加载及返村，核对 timing、prof 与 progress。',
+        'status': 'REVIEW',
+        'evidence': 'https://github.com/MHRelink/MHGU-Dundorma-Restoration-Expansion/issues/4 ；Android ARM64 构建 L3，Linux 模拟 94/94 L4，真机待测。',
+    },
 ]
 
 def write_outputs():
@@ -816,7 +832,7 @@ def write_outputs():
     t_lines = [
         '# 东多尔玛企划统一任务总表（TASK_REGISTER）',
         '',
-        f'> 数据源：`02_TASK_TRACKER/TASK_REGISTER.json`（自动生成于 {NOW}，共 **{len(TASKS)}** 项任务）  ',
+        f'> 数据源：`02_TASK_TRACKER/TASK_REGISTER.json`（自动生成于 {REPORT_DATE}，共 **{len(TASKS)}** 项任务）',
         '> 状态枚举：`BACKLOG` | `READY` | `IN_PROGRESS` | `BLOCKED` | `REVIEW` | `VERIFIED` | `CLOSED` | `REOPENED` | `DEFERRED` | `CANCELLED`  ',
         '> 验证等级：`L0`仅规划 / `L1`源码 / `L2`静态解析 / `L3`构建 / `L4`Mock离线 / `L5`游戏运行 / `L6`完整实机验收回归',
         '',
@@ -861,7 +877,7 @@ def write_outputs():
     b_lines = [
         '# 东多尔玛企划统一问题总表（BUG_REGISTER）',
         '',
-        f'> 数据源：`03_ISSUE_TRACKER/BUG_REGISTER.json`（自动生成于 {NOW}，共 **{len(BUGS)}** 项记录）  ',
+        f'> 数据源：`03_ISSUE_TRACKER/BUG_REGISTER.json`（自动生成于 {REPORT_DATE}，共 **{len(BUGS)}** 项记录）',
         '> 严格区分 6 类问题：不把未验证项当缺陷，不把已知缺陷隐藏在普通待办中。',
         '',
         '| BUG ID | 领域 | 类别 | 严重度 | 根因状态 | 状态 | 关联任务 | 标题 |',
@@ -899,7 +915,7 @@ def write_outputs():
     d_lines = [
         '# 东多尔玛企划项目仪表盘（PROJECT_DASHBOARD）',
         '',
-        f'> 自动生成时间：**{NOW}** | 统计数据源：`TASK_REGISTER.json` & `BUG_REGISTER.json`（零人工编造）  ',
+        f'> 自动生成时间：**{REPORT_DATE}** | 统计数据源：`TASK_REGISTER.json` & `BUG_REGISTER.json`（零人工编造）',
         '> 声明基线：`v9.0.0` | **当前工作区实际最新构建：`v9.4.0`**（`dist/MHGU_Relink_Dundorma_v9.4.0.zip`，差异已在 `MASTER_PLAN.md` 记录）',
         '',
         '## 1. 项目总体情况（来自 TASK_REGISTER）',
@@ -951,7 +967,8 @@ def write_outputs():
         dt = [t for t in TASKS if t['domain'] == code]
         done = sum(1 for t in dt if t['status'] in ('VERIFIED', 'CLOSED'))
         cur, blk, nxt = domain_notes[code]
-        d_lines.append(f'| `{code}` | {cname} | {done}/{len(dt)} | {cur} | {blk} | {NOW} | {nxt} |')
+        last_update = max((t["updated_at"] for t in dt), default=NOW)
+        d_lines.append(f'| `{code}` | {cname} | {done}/{len(dt)} | {cur} | {blk} | {last_update} | {nxt} |')
 
     d_lines += [
         '',
@@ -999,7 +1016,7 @@ def render_html_dashboard(domain_notes):
         domains_data.append({'code': code, 'name': cname, 'cur': cur, 'blk': blk, 'nxt': nxt})
 
     payload = {
-        'generatedAt': NOW,
+        'generatedAt': REPORT_DATE,
         'tasks': TASKS,
         'bugs': BUGS,
         'domains': domains_data,
